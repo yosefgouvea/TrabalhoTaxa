@@ -3,7 +3,21 @@
     "allow": [
       "Bash(git init *)",
       "Bash(git add *)",
-      "Bash(git -c user.name=yosef -c user.email=yosef@shomer.com.br commit -q -m 'docs: design da Calculadora Comparativa da Reforma Tributária *)"
+      "Bash(git -c user.name=yosef -c user.email=yosef@shomer.com.br commit -q -m 'docs: design da Calculadora Comparativa da Reforma Tributária *)",
+      "Bash(git -c user.name=yosef -c user.email=yosef@shomer.com.br commit -q -m 'docs: plano de implementação da Calculadora Comparativa *)",
+      "Bash(git rev-parse *)",
+      "Bash(cat \"$\\(git rev-parse --git-path sdd\\)/progress.md\")",
+      "Read(//c/Users/yosef/.claude/plugins/cache/claude-plugins-official/superpowers/6.0.0/skills/subagent-driven-development/scripts/**)",
+      "Bash(node -e \"JSON.parse\\(require\\('fs'\\).readFileSync\\('C:/Users/yosef/projetotaxa/package.json','utf8'\\)\\); console.log\\('package.json: valid JSON'\\)\")",
+      "Bash(node -e \"JSON.parse\\(require\\('fs'\\).readFileSync\\('C:/Users/yosef/projetotaxa/tsconfig.base.json','utf8'\\)\\); console.log\\('tsconfig.base.json: valid JSON'\\)\")",
+      "Bash(node -e \"JSON.parse\\(require\\('fs'\\).readFileSync\\('C:/Users/yosef/projetotaxa/.prettierrc.json','utf8'\\)\\); console.log\\('.prettierrc.json: valid JSON'\\)\")",
+      "Bash(dir /a C:/Users/yosef/projetotaxa/)",
+      "Bash(git -c user.name=yosef -c user.email=yosef@shomer.com.br commit -m ' *)",
+      "Bash(bash *)",
+      "Bash(git *)",
+      "PowerShell(git *)",
+      "PowerShell(New-Item *)",
+      "Bash(npx tsc *)"
     ]
   }
 }

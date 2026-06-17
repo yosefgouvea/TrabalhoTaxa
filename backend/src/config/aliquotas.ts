@@ -15,12 +15,12 @@ export const ALIQUOTAS_PADRAO: AliquotasReferencia = {
   ibsPadrao: 0.177, // ESTIMATIVA — atualizar quando a lei sair
   cbsPadrao: 0.088, // ESTIMATIVA — atualizar quando a lei sair
   // Regime atual (Lucro Presumido/Real) — defaults editáveis:
-  pis: 0.0165, // PIS não cumulativo (estimativa)
-  cofins: 0.076, // Cofins não cumulativo (estimativa)
+  pis: 0.0165, // PIS não cumulativo — ESTIMATIVA, configurável (varia por regime/produto)
+  cofins: 0.076, // Cofins não cumulativo — ESTIMATIVA, configurável
   ipi: 0.0, // varia por NCM; default 0, configurável
   icms: 0.18, // varia por UF; configurável
   iss: 0.05, // varia por município (2%–5%); configurável
-  simplesAliquotaUnica: 0.06, // alíquota única configurável do Simples
+  simplesAliquotaUnica: 0.06, // Simples Nacional — ESTIMATIVA configurável; ajustar conforme anexo/faixa
   fatoresTransicao: {
     2026: 0.0,
     2027: 0.1,
