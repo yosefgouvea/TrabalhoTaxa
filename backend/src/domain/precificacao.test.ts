@@ -27,4 +27,15 @@ describe('calcularPrecificacao', () => {
     const r = calcularPrecificacao(input, bebida, ALIQUOTAS_PADRAO);
     expect(r.is).toBeCloseTo(100, 2); // 1000 * 0.1
   });
+
+  it('asserta equivalente no regime atual e memória', () => {
+    const input: PrecificacaoInput = {
+      custo: 1000, margem: 0.3, categoriaId: 'p', fase: 2033, regime: 'presumido', tipo: 'mercadoria',
+    };
+    const r = calcularPrecificacao(input, padrao, ALIQUOTAS_PADRAO);
+    // baseComMargem = 1300, equivalente = (0.0165 + 0.076 + 0.18) × 1300 = 0.2725 × 1300 = 354.25
+    expect(r.cargaAtualEquivalente).toBeCloseTo(354.25, 2);
+    expect(r.memoria.length).toBeGreaterThan(0);
+    expect(r.memoria.some(l => l.descricao.toLowerCase().includes('preço'))).toBe(true);
+  });
 });

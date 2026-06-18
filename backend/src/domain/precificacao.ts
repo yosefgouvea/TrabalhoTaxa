@@ -1,7 +1,6 @@
 import type {
   PrecificacaoInput, Categoria, AliquotasReferencia, PrecificacaoResultado, LinhaMemoria,
 } from 'shared';
-import { calcularNovoSistema } from './calculo-novo-sistema.js';
 import { calcularRegimeAtual } from './calculo-regime-atual.js';
 import { fatorTransicao } from './transicao.js';
 
