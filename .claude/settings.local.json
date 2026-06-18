@@ -17,7 +17,8 @@
       "Bash(git *)",
       "PowerShell(git *)",
       "PowerShell(New-Item *)",
-      "Bash(npx tsc *)"
+      "Bash(npx tsc *)",
+      "Bash(npm run *)"
     ]
   }
 }
