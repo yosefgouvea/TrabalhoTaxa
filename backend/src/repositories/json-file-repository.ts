@@ -7,8 +7,6 @@ import { CATEGORIAS_SEED } from '../config/aliquotas.js';
 
 /** Persistência em arquivo JSON. Troca por banco = nova implementação da interface. */
 export class JsonFileRepository implements CategoriaRepository {
-  private seq = 0;
-
   constructor(private readonly arquivo: string) {}
 
   private async carregar(): Promise<Categoria[]> {
@@ -25,10 +23,13 @@ export class JsonFileRepository implements CategoriaRepository {
     await writeFile(this.arquivo, JSON.stringify(cats, null, 2), 'utf-8');
   }
 
-  private gerarId(nome: string): string {
-    const slug = nome.toLowerCase().normalize('NFD').replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '');
-    this.seq += 1;
-    return `${slug || 'cat'}-${this.seq}`;
+  private gerarId(nome: string, existentes: Categoria[]): string {
+    const base = nome.toLowerCase().normalize('NFD').replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '') || 'categoria';
+    const ids = new Set(existentes.map((c) => c.id));
+    if (!ids.has(base)) return base;
+    let n = 2;
+    while (ids.has(`${base}-${n}`)) n += 1;
+    return `${base}-${n}`;
   }
 
   async listar(): Promise<Categoria[]> {
@@ -42,7 +43,7 @@ export class JsonFileRepository implements CategoriaRepository {
 
   async criar(nova: NovaCategoria): Promise<Categoria> {
     const cats = await this.carregar();
-    const categoria: Categoria = { ...nova, id: this.gerarId(nova.nome), editavel: true };
+    const categoria: Categoria = { ...nova, id: this.gerarId(nova.nome, cats), editavel: true };
     cats.push(categoria);
     await this.salvar(cats);
     return categoria;
