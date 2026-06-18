@@ -27,8 +27,8 @@ export function compararCenarios(
     memoria: [
       ...novoPleno.memoria,
       {
-        descricao: `Fator de transição (fase ${input.fase})`,
-        formula: `× ${f}`,
+        descricao: `Total recolhido na fase ${input.fase} (pleno × fator ${f})`,
+        formula: `${novoPleno.total.toFixed(2)} × ${f}`,
         valor: novoTotal,
       },
     ],
