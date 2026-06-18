@@ -28,13 +28,21 @@ export function calcularNovoSistema(
   memoria.push({
     descricao: 'Créditos de insumos (não cumulatividade)',
     formula: `− ${creditosInsumos}`,
-    valor: -creditosInsumos,
+    valor: creditosInsumos === 0 ? 0 : -creditosInsumos,
   });
 
   let total = brutoIbsCbs - creditosInsumos;
-  if (total < 0) total = 0;
+  if (total < 0) {
+    const delta = creditosInsumos - brutoIbsCbs;
+    memoria.push({
+      descricao: 'Limite: tributo não pode ser negativo (crédito excedente não gera saldo)',
+      formula: 'ajuste',
+      valor: delta,
+    });
+    total = 0;
+  }
 
-  if (categoria.is && categoria.is > 0) {
+  if ((categoria.is ?? 0) > 0) {
     const valorIs = valor * categoria.is;
     memoria.push({
       descricao: 'Imposto Seletivo (somado por fora)',

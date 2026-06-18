@@ -35,4 +35,15 @@ describe('calcularNovoSistema', () => {
     const r = calcularNovoSistema(100, padrao, 1000);
     expect(r.total).toBe(0);
   });
+
+  it('IS por fora sobrevive à absorção total de crédito', () => {
+    const bebida: Categoria = { ...padrao, is: 0.1 };
+    const r = calcularNovoSistema(100, bebida, 1000);
+    // IBS+CBS floored to 0, IS = 100 × 0.1 = 10
+    expect(r.total).toBeCloseTo(10, 2);
+    const somaMemoria = r.memoria
+      .filter((l) => l.descricao !== 'Total novo sistema')
+      .reduce((acc, l) => acc + l.valor, 0);
+    expect(somaMemoria).toBeCloseTo(r.total, 2);
+  });
 });
