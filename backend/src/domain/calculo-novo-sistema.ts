@@ -42,11 +42,12 @@ export function calcularNovoSistema(
     total = 0;
   }
 
-  if ((categoria.is ?? 0) > 0) {
-    const valorIs = valor * categoria.is;
+  const is = categoria.is ?? 0;
+  if (is > 0) {
+    const valorIs = valor * is;
     memoria.push({
       descricao: 'Imposto Seletivo (somado por fora)',
-      formula: `${valor} × ${categoria.is}`,
+      formula: `${valor} × ${is}`,
       valor: valorIs,
     });
     total += valorIs;

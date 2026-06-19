@@ -20,7 +20,8 @@
       "Bash(npx tsc *)",
       "Bash(npm run *)",
       "Bash(dir *)",
-      "Bash(npx eslint *)"
+      "Bash(npx eslint *)",
+      "PowerShell(cd C:\\\\Users\\\\yosef\\\\projetotaxa; npx tsc --noEmit -p backend/tsconfig.json 2>&1 | ForEach-Object { $_ })"
     ]
   }
 }
