@@ -10,6 +10,5 @@ const repo = new JsonFileRepository(DATA_FILE);
 const app = createApp(new CategoriaService(repo), new CalculoService(repo));
 
 app.listen(PORT, () => {
-  // eslint-disable-next-line no-console
   console.log(`API rodando em http://localhost:${PORT}`);
 });
