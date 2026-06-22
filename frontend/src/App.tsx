@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { CategoriaAtivaProvider } from './hooks/useCategoriaAtiva.js';
 import { Comparador } from './pages/Comparador.js';
+import { Precificacao } from './pages/Precificacao.js';
 
 const ABAS = ['Comparador', 'Precificação', 'Materiais'] as const;
 type Aba = (typeof ABAS)[number];
@@ -35,7 +36,8 @@ export default function App() {
         </nav>
         <main className="max-w-5xl mx-auto p-4 bg-white rounded-b border min-h-[300px]">
           {aba === 'Comparador' && <Comparador />}
-          {aba !== 'Comparador' && <p>Aba {aba} (em construção)</p>}
+          {aba === 'Precificação' && <Precificacao />}
+          {aba === 'Materiais' && <p>Aba {aba} (em construção)</p>}
         </main>
       </div>
     </CategoriaAtivaProvider>
