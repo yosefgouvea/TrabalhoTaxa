@@ -36,7 +36,6 @@ export const precificacaoInputSchema = z.object({
   custo: z.number().positive(),
   margem: z.number().min(0),
   categoriaId: z.string().min(1),
-  fase: faseSchema,
   regime: regimeSchema,
   tipo: tipoOperacaoSchema,
 });

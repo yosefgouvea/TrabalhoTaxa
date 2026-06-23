@@ -6,9 +6,9 @@ import type { Categoria, PrecificacaoInput } from 'shared';
 const padrao: Categoria = { id: 'p', nome: 'Padrão', tipo: 'mercadoria', ibs: 0.177, cbs: 0.088, editavel: false };
 
 describe('calcularPrecificacao', () => {
-  it('preço = (custo × (1+margem)) + tributos novos da fase', () => {
+  it('preço = (custo × (1+margem)) + tributos novos em vigência plena', () => {
     const input: PrecificacaoInput = {
-      custo: 1000, margem: 0.3, categoriaId: 'p', fase: 2033, regime: 'presumido', tipo: 'mercadoria',
+      custo: 1000, margem: 0.3, categoriaId: 'p', regime: 'presumido', tipo: 'mercadoria',
     };
     const r = calcularPrecificacao(input, padrao, ALIQUOTAS_PADRAO);
     // base com margem = 1300 ; IBS+CBS = 0.265*1300 = 344.5 ; preço = 1644.5
@@ -22,7 +22,7 @@ describe('calcularPrecificacao', () => {
   it('destaca IS quando a categoria é sujeita ao Seletivo', () => {
     const bebida: Categoria = { ...padrao, is: 0.1 };
     const input: PrecificacaoInput = {
-      custo: 1000, margem: 0, categoriaId: 'p', fase: 2033, regime: 'presumido', tipo: 'mercadoria',
+      custo: 1000, margem: 0, categoriaId: 'p', regime: 'presumido', tipo: 'mercadoria',
     };
     const r = calcularPrecificacao(input, bebida, ALIQUOTAS_PADRAO);
     expect(r.is).toBeCloseTo(100, 2); // 1000 * 0.1
@@ -30,7 +30,7 @@ describe('calcularPrecificacao', () => {
 
   it('asserta equivalente no regime atual e memória', () => {
     const input: PrecificacaoInput = {
-      custo: 1000, margem: 0.3, categoriaId: 'p', fase: 2033, regime: 'presumido', tipo: 'mercadoria',
+      custo: 1000, margem: 0.3, categoriaId: 'p', regime: 'presumido', tipo: 'mercadoria',
     };
     const r = calcularPrecificacao(input, padrao, ALIQUOTAS_PADRAO);
     // baseComMargem = 1300, equivalente = (0.0165 + 0.076 + 0.18) × 1300 = 0.2725 × 1300 = 354.25

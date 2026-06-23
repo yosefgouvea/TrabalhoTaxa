@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import type { FaseTransicao, PrecificacaoInput, PrecificacaoResultado, RegimeTributario, TipoOperacao } from 'shared';
+import type { PrecificacaoInput, PrecificacaoResultado, RegimeTributario, TipoOperacao } from 'shared';
 import { api } from '../api/client.js';
 import { useCategorias } from '../hooks/useCategorias.js';
 import { useCategoriaAtiva } from '../hooks/useCategoriaAtiva.js';
@@ -7,14 +7,11 @@ import { MemoriaCalculo } from '../components/MemoriaCalculo.js';
 import { Carregando, MensagemErro } from '../components/Estados.js';
 import { formatarReal } from '../lib/format.js';
 
-const FASES: FaseTransicao[] = [2026, 2027, 2029, 2030, 2031, 2032, 2033];
-
 export function Precificacao() {
   const { categorias } = useCategorias();
   const { categoriaId, setCategoriaId } = useCategoriaAtiva();
   const [custo, setCusto] = useState(1000);
   const [margemPct, setMargemPct] = useState(30);
-  const [fase, setFase] = useState<FaseTransicao>(2033);
   const [regime, setRegime] = useState<RegimeTributario>('presumido');
   const [tipo, setTipo] = useState<TipoOperacao>('mercadoria');
   const [resultado, setResultado] = useState<PrecificacaoResultado | null>(null);
@@ -24,7 +21,7 @@ export function Precificacao() {
   async function calcular(e: React.FormEvent) {
     e.preventDefault();
     setCarregando(true); setErro(null);
-    const input: PrecificacaoInput = { custo, margem: margemPct / 100, categoriaId, fase, regime, tipo };
+    const input: PrecificacaoInput = { custo, margem: margemPct / 100, categoriaId, regime, tipo };
     try { setResultado(await api.precificacao(input)); }
     catch (err) { setErro(err instanceof Error ? err.message : 'Erro ao calcular'); }
     finally { setCarregando(false); }
@@ -42,11 +39,6 @@ export function Precificacao() {
         <label className="flex flex-col">Categoria
           <select value={categoriaId} onChange={(e) => setCategoriaId(e.target.value)} className="border rounded px-2 py-1">
             {categorias.map((c) => <option key={c.id} value={c.id}>{c.nome}</option>)}
-          </select>
-        </label>
-        <label className="flex flex-col">Fase da transição
-          <select value={fase} onChange={(e) => setFase(+e.target.value as FaseTransicao)} className="border rounded px-2 py-1">
-            {FASES.map((f) => <option key={f} value={f}>{f}</option>)}
           </select>
         </label>
         <label className="flex flex-col">Regime (equivalente atual)
@@ -69,6 +61,7 @@ export function Precificacao() {
         <div className="mt-6 border rounded p-4">
           <p className="text-sm text-gray-500">Preço de venda sugerido</p>
           <p className="text-3xl font-bold">{formatarReal(resultado.precoSugerido)}</p>
+          <p className="text-xs text-gray-400 mt-1">Preço com o tributo do novo sistema em vigência plena.</p>
           <div className="grid grid-cols-3 gap-3 mt-4 text-center">
             <div className="bg-gray-50 rounded p-2"><span className="text-xs text-gray-500">IBS</span><br />{formatarReal(resultado.ibs)}</div>
             <div className="bg-gray-50 rounded p-2"><span className="text-xs text-gray-500">CBS</span><br />{formatarReal(resultado.cbs)}</div>

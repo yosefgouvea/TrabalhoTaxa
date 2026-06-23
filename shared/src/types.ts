@@ -61,7 +61,6 @@ export interface PrecificacaoInput {
   /** Margem desejada em fração (0.30 = 30%). */
   margem: number;
   categoriaId: string;
-  fase: FaseTransicao;
   regime: RegimeTributario;
   tipo: TipoOperacao;
 }

@@ -57,7 +57,6 @@ export default [
         },
       ],
       '@typescript-eslint/no-explicit-any': 'warn',
-      // no-console allowed in Node entry points (index.ts already has eslint-disable inline)
       // no-require-imports: off for .cjs / commonjs interop patterns
       '@typescript-eslint/no-require-imports': 'off',
     },

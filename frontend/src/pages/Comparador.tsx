@@ -21,8 +21,7 @@ export function Comparador() {
   const [carregando, setCarregando] = useState(false);
   const [erro, setErro] = useState<string | null>(null);
 
-  async function calcular(e: React.FormEvent) {
-    e.preventDefault();
+  async function executarComparativo() {
     setCarregando(true); setErro(null);
     const input: OperacaoInput = { valor, tipo, regime, categoriaId, creditosInsumos: creditos, fase };
     try { setResultado(await api.comparativo(input)); }
@@ -32,7 +31,7 @@ export function Comparador() {
 
   return (
     <div>
-      <form onSubmit={calcular} className="grid sm:grid-cols-2 gap-4">
+      <form onSubmit={(e) => { e.preventDefault(); void executarComparativo(); }} className="grid sm:grid-cols-2 gap-4">
         <label className="flex flex-col">Valor da operação (R$)
           <input type="number" min={0} step="0.01" value={valor} onChange={(e) => setValor(+e.target.value)} className="border rounded px-2 py-1" />
         </label>
@@ -63,7 +62,7 @@ export function Comparador() {
       </form>
 
       {carregando && <Carregando texto="Calculando…" />}
-      {erro && <MensagemErro erro={erro} onRetry={() => void calcular(new Event('submit') as unknown as React.FormEvent)} />}
+      {erro && <MensagemErro erro={erro} onRetry={() => void executarComparativo()} />}
 
       {resultado && !carregando && (
         <div className="mt-6">
@@ -85,6 +84,7 @@ export function Comparador() {
               {resultado.veredito === 'atual_mais_vantajoso' && 'Regime atual é mais vantajoso'}
               {resultado.veredito === 'equivalente' && 'Os dois cenários são equivalentes'}
             </strong>
+            {/* diferencaPercentual é um valor percentual (ex: 2.75), não fração; ÷100 converte para fração antes de formatarPercentual */}
             <p>Diferença: {formatarReal(Math.abs(resultado.diferencaReais))} ({formatarPercentual(Math.abs(resultado.diferencaPercentual) / 100)})</p>
           </div>
         </div>
